@@ -1,7 +1,7 @@
 # GDIM 31 Final: 3D
 ## Devlogs
 ### Milestone 1
-1. I encountered an issue within my 3D final that involved the timer display not functioning correctly. I was able to resolve this issue my removing an unnecessary copy of my GameController script and assigning the correct Text Mesh Pro game object.
+1. I encountered an issue within my 3D final that involved the timer display not functioning correctly. I was able to resolve this issue by removing an unnecessary copy of my GameController script and assigning the correct Text Mesh Pro game object.
 
 
 ### Milestone 2
