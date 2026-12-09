@@ -1,3 +1,4 @@
+using System.Threading;
 using UnityEngine;
 
 public class Player : MonoBehaviour
@@ -42,8 +43,25 @@ public class Player : MonoBehaviour
         //      and horizontal input.
         float vertical = Input.GetAxis("Vertical");
         float horizontal = Input.GetAxis("Horizontal");
-        
 
+        if (vertical != 0.0f || horizontal != 0.0f)
+        {
+            transform.Translate(
+            ((vertical * Vector3.forward) + (horizontal * Vector3.right))
+            * _moveSpeed * Time.deltaTime
+        );
+            _animator.SetBool("Walk", true);
+        }
+        else
+        {
+            _animator.SetBool("Walk", false);
+        }
+ 
+        if (Input.GetKeyDown(KeyCode.Space) && _isGrounded == true)
+        {
+            transform.Translate(0.0f, _jump * _moveSpeed * Time.deltaTime, 0.0f);
+            _animator.SetTrigger("Jump");
+        }
         // This rotates the ball as you move.
         // You don't need to change this code.
         _ballRigidbody.AddTorque((
@@ -52,7 +70,14 @@ public class Player : MonoBehaviour
             * _torqueForce
         );
     }
-
+    private void OnCollisionEnter(Collision collision)
+    {
+        string tag = collision.gameObject.tag;
+        if (tag.Equals("Ground"))
+        {
+            _isGrounded = true;
+        }
+    }
     // ------------------------------------------------------------------------
     // Utilize a COLLISION method to prevent the player from double jumping.
     // The player should only be able to jump after making contact with the ground.

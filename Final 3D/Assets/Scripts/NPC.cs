@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -11,7 +12,8 @@ public class NPC : MonoBehaviour
 
     private Transform _playerTransform;
     private bool _wasCaptured;
-
+    //
+    [SerializeField] private AudioSource _explosionAudioSource;
     // ------------------------------------------------------------------------
     // You don't need to code anything in this method :)
     private void Start()
@@ -27,6 +29,7 @@ public class NPC : MonoBehaviour
             // Use the GetPositionAwayFromPlayer() method to set this object's
             //      NavMeshAgent destination.
             // If used properly, this will make the NPC run away from the player.
+            GetPositionAwayFromPlayer();
         }
 
         _animator.SetBool("running", _navAgent.velocity.magnitude > 0.0f);
@@ -56,6 +59,23 @@ public class NPC : MonoBehaviour
         _animator.SetBool("trapped", true);
     }
 
+    private void OnCollisionEnter(Collision collision)
+    {
+        //NPCs get their parent set to null after being dropped
+        if(transform.parent == null)
+        {
+            SpawnExplosion();
+            _explosionAudioSource.Play();
+        }
+    }
+
+    private void SpawnExplosion()
+    {
+        GameObject explosion = Instantiate(_explosionVFX);
+        explosion.transform.position = transform.position;
+
+        explosion.gameObject.SetActive(true);
+    }
     // ------------------------------------------------------------------------
     // Add a built-in Unity method to detect COLLISIONS.
     // IF this NPC was previously captured in the Katamari,

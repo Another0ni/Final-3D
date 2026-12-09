@@ -14,7 +14,6 @@ GameObject:
   - component: {fileID: 3460429060236497062}
   - component: {fileID: 1398366774292845369}
   - component: {fileID: 52525801956785057}
-  - component: {fileID: 7718944325132747382}
   m_Layer: 0
   m_Name: rpgpp_lt_vase_02
   m_TagString: Untagged
@@ -92,6 +91,7 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!136 &3460429060236497062
 CapsuleCollider:
@@ -164,15 +164,3 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.35466787, y: 0.49141148, z: 0.35466787}
   m_Center: {x: 0.000000014901161, y: 0.24570568, z: -0.000000074505806}
---- !u!114 &7718944325132747382
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1895291820950270}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1413e760653c84e17afa92aec80ce0c7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Collectable
