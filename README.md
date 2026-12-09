@@ -1,25 +1,26 @@
 # GDIM 31 Final: 3D
 ## Devlogs
 ### Milestone 1
-TODO.
+1. I encountered an issue within my 3D final that involved the timer display not functioning correctly. I was able to resolve this issue my removing an unnecessary copy of my GameController script and assigning the correct Text Mesh Pro game object.
+
 
 ### Milestone 2
-TODO.
+1. I encountered an issue that prevented the collisions of my Katamari sphere game object from functioning normally within the game. I fixed this issue by ensuring the Katamari parent object had a large trigger collider and its sphere child had a smaller sphere collider instead of the opposite. 
 
 ## Playtesting Reports
 ### Milestone 1
 #### Report 1
-TODO.
+My assignment was not functioning before the due date for Milestone 1 so I was unable to retrieve play reports from others.
 
 #### Report 2
-TODO.
+My assignment was not functioning before the due date for Milestone 1 so I was unable to retrieve play reports from others.
 
 ### Milestone 2
 #### Report 1
-TODO.
+My assignment was not functioning before the due date for Milestone 1 so I was unable to retrieve play reports from others.
 
 #### Report 2
-TODO.
+My assignment was not functioning before the due date for Milestone 1 so I was unable to retrieve play reports from others.
 
 ## Open-Source Assets
 - [Ground textures and skybox](https://assetstore.unity.com/packages/3d/environments/landscapes/mountain-stylized-fantasy-environment-307488)
